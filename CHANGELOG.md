@@ -2,6 +2,20 @@
 
 All notable changes to `scalar/laravel` will be documented in this file.
 
+## 0.5.0 - 2026-11-30
+
+### Breaking changes
+
+- Laravel 11 support has ended. `scalar/laravel` now requires Laravel 12 or 13.
+
+### Configuration
+
+- Generate the shipped `config/scalar.php` reference from Scalar’s configuration schema, with commented PHP examples and the existing Laravel defaults.
+- Refresh the generated options through a weekly GitHub Actions workflow that opens an update PR when the config changes.
+- If your app already has a published `config/scalar.php`, merge in any examples or options you want to use.
+
+**Full changelog** [0.4.1…0.5.0](https://github.com/scalar/laravel/compare/0.4.1...0.5.0)
+
 ## Unreleased
 
 ### Breaking changes
