@@ -179,13 +179,14 @@ return [
         // pass '[]' to show all clients
         'hiddenClients' => [],
 
-        // Determine the HTTP client that is selected by default
+        // The default code sample client, as a client ID or a target/client object
         'defaultHttpClient' => [
             'targetKey' => 'shell',
             'clientKey' => 'curl',
         ],
 
-        // Whether to include default fonts
+        // @deprecated Scalar uses the system font stack and no longer loads web fonts, so this
+        // option has no effect.
         'withDefaultFonts' => true,
 
         // Whether to expand all tags by default. Warning: this can cause performance issues on
@@ -278,6 +279,12 @@ return [
         // Show structural types instead of model names in schema type labels and operation
         // headings. Model section headings and composition selector labels keep their names.
         // 'hideModelNames' => true,
+
+        // Built-in HTTP clients available in code sample pickers. Use a client ID such as
+        // 'node/undici' or a target wildcard such as 'shell/*'. Omit to use the existing
+        // client list, or pass '[]' to hide all built-in clients. 'hiddenClients' still
+        // applies.
+        // 'httpClients' => [],
 
         // Allows the user to inject an editor for the spec
         // 'isEditable' => true,

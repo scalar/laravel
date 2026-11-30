@@ -6,6 +6,6 @@
         "generate:configuration": "node scripts/generate-configuration.ts"
     },
     "devDependencies": {
-        "@scalar/schemas": "0.20.1"
+        "@scalar/schemas": "0.21.0"
     }
 }
