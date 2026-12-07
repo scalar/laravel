@@ -150,7 +150,9 @@ vendor/bin/pint --test
 
 Use `composer format` to apply the same Pint rules used by automatic formatting commits. CI runs on pull requests and pushes to `main`, cancels superseded runs, validates Composer metadata and GitHub Actions workflows, and retains the type-coverage and mutation checks. Formatting commits explicitly request fresh checks.
 
-Published releases copy their notes into `CHANGELOG.md`, using the release tag as the version.
+After the test matrix passes on `main`, the **Draft release** workflow refreshes the next [GitHub release draft](https://github.com/scalar/laravel/releases) for that commit. It collects merged PRs and proposes a patch release by default, including for generated configuration updates. A `minor` or `major` label on a merged PR requests that version bump.
+
+When you're ready, open the draft, review the version and notes, and click **Publish release**. GitHub creates the tag at the tested commit, and the changelog workflow copies the release notes into `CHANGELOG.md`.
 
 GitHub Actions dependencies are recorded in `.github/workflows/actions.lock`. After adding or changing an action, run `gh actions-lock` and commit the workflow changes with the generated lockfile. Install the generator with `gh extension install github/gh-actions-lock --pin v0.4.1`; CI runs `gh actions-lock --verify` alongside actionlint. Docker action images retain their digest pins.
 
