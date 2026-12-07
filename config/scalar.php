@@ -127,7 +127,7 @@ return [
     |
     */
     'configuration' => [
-        // A string to use one of the color presets
+        // A built-in color preset, or the slug of a theme a plugin registered
         // Use 'laravel' for the theme shipped with this package.
         'theme' => 'laravel',
 
@@ -323,12 +323,14 @@ return [
         // @default true
         // 'persistSelectedClient' => false,
 
-        // URLs of ESM modules that provide additional plugins for the API reference. Each
-        // module is loaded with a dynamic 'import()' before the API reference mounts, and its
-        // default export is registered as a plugin. Unlike 'plugins', this option is
-        // JSON-serializable, so integrations that pass their configuration as JSON can load
-        // plugins without replacing the whole bundle. Only supported by the standalone browser
-        // build ('Scalar.createApiReference').
+        // URLs of ESM modules that provide additional plugins for the API reference. Paths
+        // starting with '/', './', or '../' and unprefixed '.js' or '.mjs' paths resolve
+        // against the page's base URL. The browser resolves other bare specifiers through the
+        // page's import map. Each module is loaded with a dynamic 'import()' before the API
+        // reference mounts, and its default export is registered as a plugin. Unlike
+        // 'plugins', this option is JSON-serializable, so integrations that pass their
+        // configuration as JSON can load plugins without replacing the whole bundle. Only
+        // supported by the standalone browser build ('Scalar.createApiReference').
         // 'pluginUrls' => [
         //     '/plugins/reference.mjs',
         // ],
@@ -369,6 +371,9 @@ return [
         // The title of the OpenAPI document. Used for the page title and the document name in
         // the dropdown. With multiple 'sources', set this per source.
         // 'title' => 'My API',
+
+        // HTTP(S) origins treated as local for API proxy routing and OAuth authorization.
+        // 'trustedLocalOrigins' => [],
 
         // Sync navigation with the browser URL. Set to false for embedded references that must
         // leave the host URL and history alone. Defaults to true.
