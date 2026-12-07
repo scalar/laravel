@@ -1,0 +1,55 @@
+name: Draft release
+
+on:
+  workflow_run:
+    workflows: [run-tests]
+    branches: [main]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  draft:
+    if: >-
+      github.repository == 'scalar/laravel' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: draft-release
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: read
+    steps:
+      - name: Check release candidate
+        id: candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # CI runs can finish out of order. Always evaluate the current tip of main.
+          main_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
+          ci_conclusion=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/run-tests.yml/runs" \
+            -f event=push -f head_sha="$main_sha" -F per_page=1 \
+            --jq '.workflow_runs[0].conclusion // ""')
+          if [ "$ci_conclusion" != success ]; then
+            echo "::notice::Skipping the release draft until CI passes on the current main."
+            exit 0
+          fi
+
+          latest_tag=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq '.tag_name')
+          comparison=$(gh api "repos/$GITHUB_REPOSITORY/compare/$latest_tag...$main_sha" --jq '.status')
+          if [ "$comparison" = ahead ]; then
+            echo "sha=$main_sha" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Skipping the release draft because the candidate is not ahead of $latest_tag."
+          fi
+
+      - name: Update the GitHub release draft
+        if: steps.candidate.outputs.sha != ''
+        uses: release-drafter/release-drafter@v7.11.0
+        with:
+          commitish: ${{ steps.candidate.outputs.sha }}
+          publish: false

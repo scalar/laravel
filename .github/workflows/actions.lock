@@ -12,6 +12,8 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.1.0'
         - 'shivammathur/setup-php@2.40.0'
+    '.github/workflows/draft-release.yml':
+        - 'release-drafter/release-drafter@v7.11.0'
     '.github/workflows/fix-php-code-style-issues.yml':
         - 'actions/checkout@v7.0.1'
         - 'shivammathur/setup-php@2.40.0'
@@ -55,6 +57,11 @@ dependencies:
         commit: 'sha1-3ffccacd46053766916f087ce41d627c0b8cf2d1'
         owner_id: 18365890
         repo_id: 197176365
+    'release-drafter/release-drafter@v7.11.0':
+        ref: 'v7.11.0'
+        commit: 'sha1-d1a19e60e81a7e650d00a7de9277f87e439117ea'
+        owner_id: 58292376
+        repo_id: 139022359
     'shivammathur/setup-php@2.40.0':
         ref: '2.40.0'
         commit: 'sha1-eb7c497e18156a6bbabfef1d3a82760b9eda3962'
