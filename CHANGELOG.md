@@ -2,6 +2,14 @@
 
 All notable changes to `scalar/laravel` will be documented in this file.
 
+## 0.5.1 - 2026-12-07
+
+- Update Scalar configuration options (#41)
+- chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (#42)
+- Draft Laravel releases after tests pass (#43)
+
+**Full changelog** [0.5.0…0.5.1](https://github.com/scalar/laravel/compare/0.5.0...0.5.1)
+
 ## 0.5.0 - 2026-11-30
 
 ### Breaking changes
