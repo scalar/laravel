@@ -45,7 +45,7 @@ jobs:
 
       - name: Commit changes
         id: formatting
-        uses: stefanzweifel/git-auto-commit-action@v7.2.1
+        uses: stefanzweifel/git-auto-commit-action@v7.3.1
         with:
           branch: ${{ github.ref_name }}
           commit_message: Fix styling
