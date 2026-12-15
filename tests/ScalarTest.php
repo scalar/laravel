@@ -24,6 +24,21 @@ it('returns a view', function () {
     $response->assertViewIs('scalar::reference');
 });
 
+it('declares the localized document language', function (?string $locale, string $language) {
+    config()->set('scalar.configuration.localization.locale', $locale);
+
+    $this->get(config('scalar.path'))->assertOk()->assertSee('<html lang="'.$language.'">', false);
+})->with([
+    [null, 'en'],
+    ['fr', 'fr'],
+    ['de-DE', 'de-DE'],
+    [' zh_TW ', 'zh-TW'],
+    ['de-DE-1901-1901', 'de'],
+    ['en-u-ca-gregory-U-nu-latn', 'en'],
+    ['fr_FR.UTF-8', 'fr'],
+    ['_', 'en'],
+]);
+
 it('contains the OpenAPI document URL', function () {
     $response = $this->get(config('scalar.path'));
 
