@@ -97,6 +97,6 @@ jobs:
             package.json
             package-lock.json
             config/scalar.php
-          commit-message: 'docs: update Scalar configuration options'
-          title: 'Update Scalar configuration options'
+          commit-message: 'chore: update Scalar configuration options'
+          title: 'chore: update Scalar configuration options'
           body: Regenerate the configuration reference from the latest @scalar/schemas.
