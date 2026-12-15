@@ -1,5 +1,5 @@
 <!doctype html>
-<html>
+<html lang="{{ $documentLanguage ?? 'en' }}">
 
 <head>
     <title>{{ \Scalar\Facades\Scalar::pageTitle() }}</title>
