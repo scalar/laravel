@@ -31,6 +31,7 @@ it('declares the localized document language', function (?string $locale, string
 })->with([
     [null, 'en'],
     ['fr', 'fr'],
+    ['de-DE', 'de-DE'],
     [' zh_TW ', 'zh-TW'],
     ['de-DE-1901-1901', 'de'],
     ['en-u-ca-gregory-U-nu-latn', 'en'],
