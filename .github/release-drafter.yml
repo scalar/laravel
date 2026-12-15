@@ -11,6 +11,10 @@ categories:
       label: minor
   - type: version-resolver
     semver-increment: patch
+    when:
+      label: patch
+  - type: version-resolver
+    semver-increment: minor
 change-template: '- $TITLE (#$NUMBER)'
 template: |
   $CHANGES
