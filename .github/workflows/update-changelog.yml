@@ -19,7 +19,7 @@ jobs:
           ref: main
 
       - name: Update Changelog
-        uses: stefanzweifel/changelog-updater-action@v1.13.3
+        uses: stefanzweifel/changelog-updater-action@v1.13.4
         with:
           latest-version: ${{ github.event.release.tag_name }}
           release-notes: ${{ github.event.release.body }}
