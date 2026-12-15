@@ -286,6 +286,10 @@ return [
         // applies.
         // 'httpClients' => [],
 
+        // Treat double-brace variables as literal text in request editors and outgoing
+        // requests when false.
+        // 'interpolateRequestVariables' => true,
+
         // Allows the user to inject an editor for the spec
         // 'isEditable' => true,
 
