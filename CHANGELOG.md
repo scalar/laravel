@@ -2,6 +2,17 @@
 
 All notable changes to `scalar/laravel` will be documented in this file.
 
+## 0.6.0 - 2026-12-15
+
+- chore(deps): bump stefanzweifel/git-auto-commit-action from 7.2.1 to 7.3.1 (#46)
+- ci: use Conventional Commits for generated configuration updates (#49)
+- chore(deps): bump stefanzweifel/changelog-updater-action from 1.13.3 to 1.13.4 (#45)
+- ci: default release drafts to minor (#48)
+- Update Scalar configuration options (#44)
+- fix(laravel): declare the API reference page language (#47)
+
+**Full changelog** [0.5.1…0.6.0](https://github.com/scalar/laravel/compare/0.5.1...0.6.0)
+
 ## 0.5.1 - 2026-12-07
 
 - Update Scalar configuration options (#41)
