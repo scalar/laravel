@@ -280,6 +280,9 @@ return [
         // headings. Model section headings and composition selector labels keep their names.
         // 'hideModelNames' => true,
 
+        // Hide third-party AI links in the operation’s Open in menu.
+        // 'hideOpenInAiLinks' => true,
+
         // Built-in HTTP clients available in code sample pickers. Use a client ID such as
         // 'node/undici' or a target wildcard such as 'shell/*'. Omit to use the existing
         // client list, or pass '[]' to hide all built-in clients. 'hiddenClients' still
