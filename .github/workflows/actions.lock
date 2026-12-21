@@ -5,22 +5,22 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/check-php-code-style.yml':
         - 'actions/checkout@v7.0.1'
-        - 'shivammathur/setup-php@2.40.0'
+        - 'shivammathur/setup-php@2.41.0'
     '.github/workflows/check-workflows.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/code-quality.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'
-        - 'shivammathur/setup-php@2.40.0'
+        - 'shivammathur/setup-php@2.41.0'
     '.github/workflows/draft-release.yml':
         - 'release-drafter/release-drafter@v7.11.0'
     '.github/workflows/fix-php-code-style-issues.yml':
         - 'actions/checkout@v7.0.1'
-        - 'shivammathur/setup-php@2.40.0'
+        - 'shivammathur/setup-php@2.41.0'
         - 'stefanzweifel/git-auto-commit-action@v7.3.1'
     '.github/workflows/run-tests.yml':
         - 'actions/checkout@v7.0.1'
-        - 'shivammathur/setup-php@2.40.0'
+        - 'shivammathur/setup-php@2.41.0'
     '.github/workflows/scalar-configuration.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/download-artifact@v8.0.2'
@@ -62,9 +62,9 @@ dependencies:
         commit: 'sha1-d1a19e60e81a7e650d00a7de9277f87e439117ea'
         owner_id: 58292376
         repo_id: 139022359
-    'shivammathur/setup-php@2.40.0':
-        ref: '2.40.0'
-        commit: 'sha1-eb7c497e18156a6bbabfef1d3a82760b9eda3962'
+    'shivammathur/setup-php@2.41.0':
+        ref: '2.41.0'
+        commit: 'sha1-c91f2a269170e088f7ac26baf75b2ed61772ce8a'
         owner_id: 1571086
         repo_id: 206578964
     'stefanzweifel/changelog-updater-action@v1.13.4':
